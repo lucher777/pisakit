@@ -1,5 +1,10 @@
 # pisakit
 
+[![CI](https://github.com/lucher777/pisakit/actions/workflows/ci.yml/badge.svg)](https://github.com/lucher777/pisakit/actions/workflows/ci.yml)
+[![Docs](https://github.com/lucher777/pisakit/actions/workflows/docs.yml/badge.svg)](https://lucher777.github.io/pisakit/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![status](https://joss.theoj.org/papers/dd170698e0d92af413ed576c3c7623ab/status.svg)](https://joss.theoj.org/papers/dd170698e0d92af413ed576c3c7623ab)
+
 **Vectorized plausible-value, replicate-weight, multilevel, meta-analytic, and sensitivity inference for international large-scale educational assessments.**
 
 `pisakit` provides a clean, fast, pure-Python/NumPy/SciPy scientific workflow for analyzing complex survey assessments such as **PISA**, **TIMSS**, and **PIRLS**, where student proficiency is represented by $M$ plausible values (PVs) and complex multistage sampling variance is captured via $R$ replicate weights (Fay's BRR or paired jackknife JK2/JK1).
@@ -16,13 +21,17 @@
 
 ## Installation
 
+Install directly from GitHub:
+
 ```bash
-pip install -e .
+pip install git+https://github.com/lucher777/pisakit.git
 ```
 
-For development, testing, and documentation tools:
+For local development, testing, and documentation tools:
 
 ```bash
+git clone https://github.com/lucher777/pisakit.git
+cd pisakit
 pip install -e .[dev]
 pytest -v
 ```
@@ -88,9 +97,16 @@ pisakit benchmark --n-sim 80
 pisakit simulate --out sim_lsa.csv --n-systems 3
 ```
 
-## Documentation & Contributing
+## Documentation, Support & Contributing
 
-Full tutorials and API documentation are maintained in `docs/` (`mkdocs.yml`). See `CONTRIBUTING.md` for contributor guidelines.
+- **Online documentation**: [https://lucher777.github.io/pisakit/](https://lucher777.github.io/pisakit/) (source maintained in `docs/` with `mkdocs.yml`).
+- **Examples & runtime benchmark**: Run `python examples/quickstart.py` for an end-to-end PISA 2022 walkthrough or `python examples/benchmark_runtime.py` to benchmark vectorized BLAS contraction against an explicit Python loop on your machine.
+- **Getting help & reporting bugs**: Please open an issue at [https://github.com/lucher777/pisakit/issues](https://github.com/lucher777/pisakit/issues) with a minimal reproducible example, `pisakit` version, Python version, and operating system.
+- **Contributing**: Pull requests for bug fixes, new survey presets, estimator optimizations, tests, and documentation are welcome. Please read `CONTRIBUTING.md` before submitting changes.
+
+## Citation
+
+If you use `pisakit` in academic research, please cite the software metadata in [`CITATION.cff`](CITATION.cff) (also accessible via GitHub's "Cite this repository" button).
 
 ## License
 

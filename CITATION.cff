@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "pisakit: Vectorized Plausible-Value and Replicate-Weight Inference for Large-Scale Assessments"
+title: "pisakit: Vectorized Plausible-Value, Replicate-Weight, Multilevel, and Sensitivity Inference for Large-Scale Educational Assessments"
 message: "If you use this software in academic research, please cite it using the metadata below."
 type: software
 authors:

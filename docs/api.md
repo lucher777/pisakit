@@ -34,6 +34,9 @@
 - `fit_pv_within_between(data, outcome_pattern, between_vars, cluster_col=None, controls=(), design=None, system_col=None, add_system_fe=False, senate_weights=False, alpha=0.05)`
 - `fit_pv_quantile(data, outcome_pattern, predictors, design, tau=0.5, system_col=None, add_system_fe=False, senate_weights=False, max_iter=35, alpha=0.05)`
 - `fit_pv_multilevel(data, outcome_pattern, predictors, cluster_col=None, design=None, weight_scaling="mean_one", system_col=None, add_system_fe=False, alpha=0.05)`
+
+## Cross-System Meta-Analysis (`pisakit.meta`)
+
 - `pool_cross_system(data, outcome_pattern, predictors, term, system_col="CNT", design=None, estimator=None, estimator_kwargs=None, alpha=0.05)`
 
 ## Sensitivity & Equivalence (`pisakit.sensitivity`, `pisakit.equiv`)
