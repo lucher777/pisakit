@@ -67,17 +67,26 @@ The bundled real OECD PISA 2022 micro-slice (`FIN`, `JPN`, `KOR`, `EST`; $N=960$
 
 ```python
 from pisakit import (
-    DesignSpec, fit_pv_ols, fit_pv_within_between, load_pisa2022_micro_slice,
-    pool_cross_system, sensitivity_analysis, verify_numerical_equivalence,
+    DesignSpec, fit_pv_ols, fit_pv_within_between,
+    load_pisa2022_micro_slice, pool_cross_system,
+    sensitivity_analysis, verify_numerical_equivalence,
 )
 df = load_pisa2022_micro_slice()
 spec = DesignSpec.from_preset("pisa", n_reps=80, n_pvs=5)
-kw = dict(design=spec, system_col="CNT", add_system_fe=True, senate_weights=True)
+kw = dict(
+    design=spec, system_col="CNT",
+    add_system_fe=True, senate_weights=True,
+)
 ols = fit_pv_ols(df, "PV{k}MATH", ["escs", "female"], **kw)
-wb = fit_pv_within_between(df, "PV{k}MATH", ["escs"], controls=["female"], **kw)
-meta = pool_cross_system(df, "PV{k}MATH", ["escs", "female"], term="escs", design=spec)
+wb = fit_pv_within_between(
+    df, "PV{k}MATH", ["escs"], controls=["female"], **kw
+)
+meta = pool_cross_system(
+    df, "PV{k}MATH", ["escs", "female"], term="escs", design=spec
+)
 ovb = sensitivity_analysis(
-    df, "PV{k}MATH", treatment="escs", controls=["female"], benchmarks=["female"], **kw
+    df, "PV{k}MATH", treatment="escs", controls=["female"],
+    benchmarks=["female"], **kw
 )
 parity = verify_numerical_equivalence(df)
 ```
