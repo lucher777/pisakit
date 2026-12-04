@@ -15,7 +15,8 @@ import pandas as pd
 from . import __version__
 from .datasets import load_pisa2022_micro_slice, load_pisa2022_system_summary
 from .equiv import verify_numerical_equivalence
-from .models import fit_pv_multilevel, fit_pv_ols, fit_pv_within_between, pool_cross_system
+from .meta import pool_cross_system
+from .models import fit_pv_multilevel, fit_pv_ols, fit_pv_within_between
 from .sensitivity import sensitivity_analysis
 from .synthetic import run_coverage_benchmark, simulate_lsa_survey
 from .types import DesignSpec

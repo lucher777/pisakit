@@ -30,6 +30,7 @@ jobs:
       - name: Run end-to-end quickstart and CLI smoke checks
         run: |
           python examples/quickstart.py
+          python examples/benchmark_runtime.py --repeats 1
           pisakit --help
           pisakit equiv
           pisakit demo-real

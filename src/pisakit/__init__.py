@@ -8,12 +8,12 @@ from .datasets import (
     load_pisa2022_system_summary,
 )
 from .equiv import verify_numerical_equivalence
+from .meta import pool_cross_system
 from .models import (
     fit_pv_multilevel,
     fit_pv_ols,
     fit_pv_quantile,
     fit_pv_within_between,
-    pool_cross_system,
 )
 from .rubin import (
     combine_rubin,

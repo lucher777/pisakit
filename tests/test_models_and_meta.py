@@ -157,6 +157,11 @@ def test_pool_cross_system_fixed_and_random_effects(
     multi_system_df: pd.DataFrame, multi_system_spec: DesignSpec
 ) -> None:
     """Cross-system pooling across heterogeneous systems must report positive tau2/I2 and valid weights."""
+    from pisakit.meta import pool_cross_system as pool_from_meta
+    from pisakit.models import pool_cross_system as pool_from_models
+
+    assert pool_from_meta is pool_cross_system
+    assert pool_from_models is pool_cross_system
     meta = pool_cross_system(
         multi_system_df,
         outcome_pattern="PV{k}MATH",
